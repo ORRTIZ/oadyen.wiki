@@ -13,7 +13,7 @@ If, for e.g. demonstration purposes, it is required to show how it works in the 
 ## ecommerce component - Changes to 'controller.xml'
 The following changes are required in the controller.xml file to have the ecommerce component work with the oadyen component:
 
-1. Linking to the omultisafepay component
+1. Linking to the oadyen component
 This is to ensure that oadyen request-uri's can be called from within the ecommerce component.
 
 The line below must be included in the controller.xml file before the description:
@@ -40,7 +40,7 @@ resulting in:
         <event type="java" path="org.ofbiz.order.shoppingcart.CheckOutEvents" invoke="checkExternalPayment"/>
         <response name="none" type="request" value="emailorder"/>
         <response name="offline" type="request" value="emailorder"/>
-        <response name="omultisafepay" type="request" value="callAdyen"/>
+        <response name="oadyen" type="request" value="callAdyen"/>
         <response name="error" type="view" value="checkoutreview"/>
     </request-map>
 
@@ -51,14 +51,14 @@ And in the request-map uri regarding the 'onePageCheckExternalPayment' request-m
         <event type="java" path="org.ofbiz.order.shoppingcart.CheckOutEvents" invoke="checkExternalPayment"/>
         <response name="none" type="request" value="emailorder"/>
         <response name="offline" type="request" value="emailorder"/>
-        <response name="omultisafepay" type="request" value="calAdyen"/>
+        <response name="oadyen" type="request" value="calAdyen"/>
         <response name="error" type="view" value="checkoutreview"/>
     </request-map>
 
 ## ecommerce component - changes to 'CheckoutPayment.ftl'
 In the section regarding the payment options add following:
 
-    <#if productStorePaymentMethodTypeIdMap.EXT_omultisafepay??>
+    <#if productStorePaymentMethodTypeIdMap.EXT_oadyen??>
         <#include "component://oadyen/template/oadyen.ftl"/>
     </#if>
 
